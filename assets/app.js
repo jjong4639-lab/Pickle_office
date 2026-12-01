@@ -228,6 +228,9 @@
     $('cntInbox').textContent = cOpenReq;
 
     $('heroSub').textContent = '매장 운영 ' + cStore + '건, 휴가·여행 ' + cTravel + '건, 일정·생활 ' + cLife + '건을 한눈에 모았어요.';
+    if ($('heroTaskCount')) {
+      $('heroTaskCount').textContent = activeTasks.length + '가지';
+    }
 
     // 빠른 일정 칩 2개
     const chipsEl = $('heroChips');

@@ -6,8 +6,9 @@
 <meta name="theme-color" content="#f5f6f8">
 <title>짙은 비서실 · 피클 오피스</title>
 <meta name="description" content="정화님의 일정·생활과 피클 분업을 한눈에 보는 개인 비서실">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23facc15'/%3E%3Crect x='4' y='3' width='8' height='2' fill='%231f2937'/%3E%3Crect x='4' y='3' width='2' height='10' fill='%231f2937'/%3E%3Crect x='4' y='11' width='8' height='2' fill='%231f2937'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=24">
+<link rel="icon" href="assets/jiteun-room.jpg">
+<link rel="apple-touch-icon" href="assets/jiteun-room.jpg">
+<link rel="stylesheet" href="assets/style.css?v=25">
 </head>
 <body>
 <div class="shell" id="app">
@@ -36,7 +37,17 @@
 
       <div class="hero-chips" id="heroChips"></div>
 
-      <div class="office-box">
+      <div class="diorama-wrap">
+        <div class="jiteun-speech">
+          <div class="jiteun-speech-name">짙은 🐥</div>
+          <p class="jiteun-speech-text">넵! 오늘 챙길 건 <strong id="heroTaskCount">1가지</strong>예요.<br>나머지는 제가 계속 보고 있을게요 ☕</p>
+        </div>
+        <div class="diorama-frame">
+          <img src="assets/jiteun-room.jpg?v=25" alt="짙은 비서실 미니어처 방" class="diorama-img">
+        </div>
+      </div>
+
+      <div class="office-box" hidden>
         <div class="office-frame" id="officeFrame">
           <canvas id="office" width="320" height="192" aria-label="픽셀 비서실"></canvas>
           <div class="overlay" id="overlay" aria-hidden="true"></div>
@@ -195,6 +206,6 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="assets/app.js?v=24"></script>
+<script src="assets/app.js?v=25"></script>
 </body>
 </html>
