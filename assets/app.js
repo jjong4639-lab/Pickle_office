@@ -745,20 +745,27 @@
       const k = mid(m);
       keep[k] = true;
       const z = ZONES[m.zone] || ZONES.board;
+      const isDeskDuck = m.shape === 'ㅈ' || m.name === '짙은';
       if (!actors[k]) {
         actors[k] = {
           id: k,
           member: m,
-          x: z.spot.x + (idx % 3 - 1) * 14,
-          y: z.spot.y,
-          tx: z.spot.x,
-          ty: z.spot.y,
+          x: isDeskDuck ? 64 : z.spot.x + (idx % 3 - 1) * 14,
+          y: isDeskDuck ? 128 : z.spot.y,
+          tx: isDeskDuck ? 64 : z.spot.x,
+          ty: isDeskDuck ? 128 : z.spot.y,
           dir: 1,
           step: 0,
           wait: 60 + idx * 45
         };
       } else {
         actors[k].member = m;
+        if (isDeskDuck) {
+          actors[k].x = 64;
+          actors[k].y = 128;
+          actors[k].tx = 64;
+          actors[k].ty = 128;
+        }
       }
     });
     Object.keys(actors).forEach((k) => { if (!keep[k]) delete actors[k]; });
@@ -808,10 +815,10 @@
     rect(266, 4, 5, 6, '#10b981');
 
     // 데스크 (좌하단)
-    rect(28, 118, 56, 22, '#94a3b8');
-    rect(28, 140, 56, 5, '#64748b');
-    rect(42, 108, 22, 14, '#1e293b');
-    rect(44, 110, 18, 10, '#60a5fa');
+    rect(26, 118, 62, 24, '#94a3b8');
+    rect(26, 142, 62, 5, '#64748b');
+    rect(32, 108, 18, 13, '#1e293b');
+    rect(34, 110, 14, 9, '#60a5fa');
 
     // 소파 & 러그 (우하단)
     rect(182, 146, 90, 32, '#cbd5e1');
@@ -835,39 +842,45 @@
   function drawActor(a) {
     const x = Math.round(a.x);
     const y = Math.round(a.y);
-    const bob = a.step % 12 < 6 ? 0 : -1;
+    const bob = Math.floor(a.step) % 12 < 6 ? 0 : -1;
     const m = a.member;
+    const isDeskDuck = m.shape === 'ㅈ' || m.name === '짙은';
 
     // 그림자
-    rect(x - 6, y + 6, 12, 3, 'rgba(0,0,0,0.12)');
+    if (isDeskDuck) {
+      rect(x - 11, y + 6, 22, 4, 'rgba(0,0,0,0.14)');
+    } else {
+      rect(x - 6, y + 6, 12, 3, 'rgba(0,0,0,0.12)');
+    }
 
-    if (m.shape === 'ㅈ' || m.name === '짙은') {
-      // 짙은 (갈색 단발 오리 인형 + 와이셔츠 + 넥타이)
+    if (isDeskDuck) {
+      // 짙은 (갈색 단발 오리 인형 + 와이셔츠 + 넥타이, 매장 데스크 착석 큰 버전)
       // 머리카락 (단발 & 앞머리)
-      rect(x - 6, y - 14 + bob, 12, 4, '#452815');
-      rect(x - 7, y - 12 + bob, 2, 9, '#452815');
-      rect(x + 5, y - 12 + bob, 2, 9, '#452815');
+      rect(x - 10, y - 24 + bob, 20, 7, '#452815');
+      rect(x - 12, y - 20 + bob, 4, 15, '#452815');
+      rect(x + 8, y - 20 + bob, 4, 15, '#452815');
       // 얼굴 (크림색)
-      rect(x - 5, y - 11 + bob, 10, 8, '#fef3c7');
+      rect(x - 8, y - 19 + bob, 16, 13, '#fef3c7');
       // 앞머리 포인트
-      rect(x - 4, y - 11 + bob, 2, 2, '#452815');
-      rect(x + 1, y - 11 + bob, 2, 2, '#452815');
+      rect(x - 6, y - 19 + bob, 3, 3, '#452815');
+      rect(x - 1, y - 19 + bob, 3, 4, '#452815');
+      rect(x + 4, y - 19 + bob, 3, 3, '#452815');
       // 볼터치
-      rect(x - 5, y - 6 + bob, 2, 2, '#fda4af');
-      rect(x + 3, y - 6 + bob, 2, 2, '#fda4af');
+      rect(x - 8, y - 11 + bob, 3, 3, '#fda4af');
+      rect(x + 5, y - 11 + bob, 3, 3, '#fda4af');
       // 눈
-      rect(x - 3, y - 8 + bob, 2, 2, '#111827');
-      rect(x + 1, y - 8 + bob, 2, 2, '#111827');
+      rect(x - 5, y - 14 + bob, 3, 3, '#111827');
+      rect(x + 2, y - 14 + bob, 3, 3, '#111827');
       // 오리 부리
-      rect(x - 2, y - 6 + bob, 4, 2, '#f97316');
+      rect(x - 3, y - 11 + bob, 6, 3, '#f97316');
       // 흰 와이셔츠 + 파란 사원증 끈 + 검은 넥타이
-      rect(x - 5, y - 3 + bob, 10, 7, '#ffffff');
-      rect(x - 3, y - 3 + bob, 1, 4, '#3b82f6');
-      rect(x + 2, y - 3 + bob, 1, 4, '#3b82f6');
-      rect(x - 1, y - 3 + bob, 2, 5, '#1e293b');
-      // 크림색 팔
-      rect(x - 7, y - 2 + bob, 2, 4, '#fef3c7');
-      rect(x + 5, y - 2 + bob, 2, 4, '#fef3c7');
+      rect(x - 8, y - 6 + bob, 16, 10, '#ffffff');
+      rect(x - 5, y - 6 + bob, 2, 7, '#3b82f6');
+      rect(x + 3, y - 6 + bob, 2, 7, '#3b82f6');
+      rect(x - 2, y - 6 + bob, 4, 8, '#1e293b');
+      // 크림색 팔 (책상 위)
+      rect(x - 12, y - 4 + bob, 4, 6, '#fef3c7');
+      rect(x + 8, y - 4 + bob, 4, 6, '#fef3c7');
     } else if (m.shape === 'ㄷ') {
       // 단무지 노란 ㄷ
       rect(x - 6, y - 10 + bob, 12, 3, '#facc15');
@@ -892,17 +905,20 @@
     }
 
     // 이름표
+    const nameOffset = isDeskDuck ? -35 : -22;
     ctx.font = 'bold 8px sans-serif';
     const nw = ctx.measureText(m.name).width;
-    rect(x - nw / 2 - 3, y - 22 + bob, nw + 6, 9, 'rgba(255,255,255,0.88)');
+    rect(x - nw / 2 - 3, y + nameOffset + bob, nw + 6, 9, 'rgba(255,255,255,0.88)');
     ctx.fillStyle = '#1e293b';
-    ctx.fillText(m.name, x - nw / 2, y - 15 + bob);
+    ctx.fillText(m.name, x - nw / 2, y + nameOffset + 7 + bob);
   }
 
   function drawBubbles() {
     bubbles.forEach((b) => {
+      const m = b.actor.member;
+      const isDeskDuck = m && (m.shape === 'ㅈ' || m.name === '짙은');
       const x = Math.round(b.actor.x);
-      const y = Math.round(b.actor.y) - 28;
+      const y = Math.round(b.actor.y) - (isDeskDuck ? 41 : 28);
       ctx.font = '10px sans-serif';
       const w = ctx.measureText(b.text).width + 12;
       const bx = Math.max(4, Math.min(W - w - 4, x - w / 2));
@@ -914,6 +930,13 @@
 
   function tick() {
     Object.values(actors).forEach((a) => {
+      const m = a.member;
+      if (m && (m.shape === 'ㅈ' || m.name === '짙은')) {
+        a.x = 64;
+        a.y = 128;
+        a.step += 0.25;
+        return;
+      }
       const dx = a.tx - a.x;
       const dy = a.ty - a.y;
       const dist = Math.hypot(dx, dy);
