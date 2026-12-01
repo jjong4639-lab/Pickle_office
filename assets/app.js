@@ -34,15 +34,12 @@
   };
 
   const DEFAULT_MEMBERS = [
-    { id: 'owner', name: '람사장', role: 'owner', color: '#7fb3ff', shape: 'mgr', zone: 'store', statusText: '매장 확인 중' },
-    { id: 'danmuji', name: '단무지', role: 'ai', color: '#facc15', shape: 'ㄷ', zone: 'board', statusText: '챙기는 중' }
+    { id: 'owner', name: '정화', role: 'owner', color: '#7fb3ff', shape: 'mgr', zone: 'board', statusText: '오피스 확인 중' },
+    { id: 'jiteun', name: '짙은', role: 'ai', color: '#ff8fb1', shape: 'ㅈ', zone: 'board', statusText: '열심히 챙기는 중' }
   ];
 
   const DEMO_TASKS = [
-    { id: 'd1', title: '당근 새소식 반응 체크 (미남점·HDN)', zone: 'store', status: 'active', due: '오늘', note: '12월 광고용 새소식 12/1 10:00 예약됨', assignee: '단무지' },
-    { id: 'd2', title: '명촌점 당근 경쟁력 브리핑', zone: 'store', status: 'active', due: '매일 14:00', note: '덕엽 피클 보고 요약', assignee: '덕엽' },
-    { id: 'd3', title: 'Buyee 로컬 발리 10년 창고 도착 대기', zone: 'whisky', status: 'pending', due: '12/13 픽업', note: '창고 도착 시 대마도 배송 신청', assignee: '단무지' },
-    { id: 'd4', title: '미라이 마운자로 약제비 결제', zone: 'life', status: 'active', due: '12/6 마감', note: '미도리하우스 배송 변경 완료', assignee: '단무지' }
+    { id: 'd1', title: '매일 아침 8시 사직동 날씨 알림', zone: 'life', status: 'active', due: '매일 08:00', note: '정상 운영 중', assignee: '짙은' }
   ];
 
   const state = {
@@ -483,7 +480,7 @@
     const tRow = $('targetRow');
     tRow.textContent = '';
     const targets = memberList().filter((m) => m.role !== 'owner').map((m) => m.name);
-    if (!targets.length) targets.push('단무지');
+    if (!targets.length) targets.push('짙은');
     targets.push('전체');
     if (!state.reqTarget || targets.indexOf(state.reqTarget) === -1) {
       state.reqTarget = targets[0];
@@ -513,7 +510,7 @@
       const top = document.createElement('div');
       top.className = 'req-top';
       const who = document.createElement('span');
-      who.textContent = (r.sender || '람사장') + ' → @' + (r.target || '단무지');
+      who.textContent = (r.sender || '정화') + ' → @' + (r.target || '짙은');
       const right = document.createElement('span');
       const stLabel = r.status === 'done' ? '완료' : (r.status === 'in_progress' ? '진행 중' : '대기');
       right.textContent = stLabel + (r.createdAt ? ' · ' + shortTime(r.createdAt) : '');
@@ -656,8 +653,8 @@
     const owner = memberList().find((m) => m.role === 'owner');
     const req = {
       id: 'r_' + uid(),
-      sender: owner ? owner.name : '람사장',
-      target: state.reqTarget || '단무지',
+      sender: owner ? owner.name : '정화',
+      target: state.reqTarget || '짙은',
       message: msg,
       status: 'pending',
       reply: '',
@@ -708,7 +705,7 @@
   function inviteNote() {
     const link = syncLink();
     if (!link) return '동기화를 먼저 연결하면 초대 문구가 만들어집니다.';
-    return '단무지 비서실에 초대해요!\n' + link + '\n이 링크를 열면 같은 비서실에 합류합니다.';
+    return '짙은 피클 오피스에 초대해요!\n' + link + '\n이 링크를 열면 같은 오피스에 합류합니다.';
   }
 
   async function copyInvite() {
@@ -843,7 +840,18 @@
     // 그림자
     rect(x - 6, y + 6, 12, 3, 'rgba(0,0,0,0.12)');
 
-    if (m.shape === 'ㄷ') {
+    if (m.shape === 'ㅈ') {
+      // 짙은 핑크 ㅈ
+      const col = m.color || '#ff8fb1';
+      rect(x - 6, y - 10 + bob, 12, 3, col);
+      rect(x - 1, y - 7 + bob, 3, 4, col);
+      rect(x - 4, y - 3 + bob, 3, 3, col);
+      rect(x - 6, y + 0 + bob, 3, 3, col);
+      rect(x + 2, y - 3 + bob, 3, 3, col);
+      rect(x + 4, y + 0 + bob, 3, 3, col);
+      rect(x - 4, y - 7 + bob, 2, 2, '#1e293b');
+      rect(x + 2, y - 7 + bob, 2, 2, '#1e293b');
+    } else if (m.shape === 'ㄷ') {
       // 단무지 노란 ㄷ
       rect(x - 6, y - 10 + bob, 12, 3, '#facc15');
       rect(x - 6, y - 10 + bob, 3, 14, '#facc15');
