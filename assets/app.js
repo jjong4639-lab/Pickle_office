@@ -12,13 +12,15 @@
 
   const SECTIONS = [
     { key: 'store', label: '매장 운영', icon: '🏬', badge: 'b-store', sub: '' },
+    { key: 'travel', label: '휴가 · 여행', icon: '✈️', badge: 'b-whisky', sub: '항공 · 숙소 · 일정' },
     { key: 'life', label: '일정 · 생활', icon: '📅', badge: 'b-life', sub: '예약 · 진료 · 알림' },
     { key: 'break', label: '기타 · 휴식', icon: '☕', badge: 'b-break', sub: '메모 · 기타' }
   ];
 
   const ZONE_MAP = {
     store: 'store',
-    whisky: 'life',
+    travel: 'travel',
+    whisky: 'travel',
     life: 'life',
     board: 'life',
     break: 'break'
@@ -27,7 +29,7 @@
   const ZONES = {
     brk: { x: 12, y: 24, w: 94, h: 68, spot: { x: 84, y: 78 }, tab: 'life' },
     board: { x: 112, y: 24, w: 96, h: 68, spot: { x: 158, y: 82 }, tab: 'all' },
-    whisky: { x: 214, y: 24, w: 94, h: 68, spot: { x: 244, y: 80 }, tab: 'life' },
+    travel: { x: 214, y: 24, w: 94, h: 68, spot: { x: 244, y: 80 }, tab: 'travel' },
     store: { x: 12, y: 98, w: 140, h: 86, spot: { x: 86, y: 148 }, tab: 'store' },
     life: { x: 158, y: 98, w: 150, h: 86, spot: { x: 230, y: 150 }, tab: 'life' }
   };
@@ -209,20 +211,23 @@
   function renderSummaryAndTabs() {
     const activeTasks = state.tasks.filter((t) => t.status !== 'done');
     const cStore = activeTasks.filter((t) => normZone(t.zone) === 'store').length;
+    const cTravel = activeTasks.filter((t) => normZone(t.zone) === 'travel').length;
     const cLife = activeTasks.filter((t) => normZone(t.zone) === 'life').length;
     const cOpenReq = state.requests.filter((r) => r.status !== 'done').length;
 
     $('sumStore').textContent = cStore;
+    $('sumTravel').textContent = cTravel;
     $('sumLife').textContent = cLife;
     $('sumInbox').textContent = cOpenReq;
     $('sumInboxSub').textContent = '멤버 ' + memberList().length + '명 협업';
 
     $('cntAll').textContent = state.tasks.length;
     $('cntStore').textContent = state.tasks.filter((t) => normZone(t.zone) === 'store').length;
+    $('cntTravel').textContent = state.tasks.filter((t) => normZone(t.zone) === 'travel').length;
     $('cntLife').textContent = state.tasks.filter((t) => normZone(t.zone) === 'life').length;
     $('cntInbox').textContent = cOpenReq;
 
-    $('heroSub').textContent = '매장 운영 ' + cStore + '건, 일정·생활 ' + cLife + '건을 한눈에 모았어요.';
+    $('heroSub').textContent = '매장 운영 ' + cStore + '건, 휴가·여행 ' + cTravel + '건, 일정·생활 ' + cLife + '건을 한눈에 모았어요.';
 
     // 빠른 일정 칩 2개
     const chipsEl = $('heroChips');
