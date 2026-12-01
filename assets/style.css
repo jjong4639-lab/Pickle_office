@@ -61,13 +61,13 @@ button { cursor: pointer; border: 0; background: none; }
   width: 30px;
   height: 30px;
   border-radius: 10px;
-  background: var(--yellow);
-  color: #1c1917;
+  background: #ff8fb1;
+  color: #ffffff;
   font-weight: 800;
   font-size: 16px;
   display: grid;
   place-items: center;
-  box-shadow: 0 2px 8px rgba(250, 204, 21, 0.35);
+  box-shadow: 0 2px 8px rgba(255, 143, 177, 0.35);
 }
 .brand-title {
   font-size: 16px;
@@ -121,8 +121,8 @@ button { cursor: pointer; border: 0; background: none; }
 
 /* ── 히어로 카드 ── */
 .hero-card {
-  background: linear-gradient(155deg, #fffdf4 0%, #fff7db 48%, #ffffff 100%);
-  border: 1px solid rgba(250, 204, 21, 0.25);
+  background: linear-gradient(155deg, #f8fafc 0%, #eef1f5 48%, #ffffff 100%);
+  border: 1px solid #e2e8f0;
   border-radius: var(--r-lg);
   padding: 20px 18px 16px;
   box-shadow: var(--shadow);
@@ -138,14 +138,14 @@ button { cursor: pointer; border: 0; background: none; }
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #2563eb;
+  color: #475569;
 }
 .hero-badge .dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--yellow);
-  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
+  background: #64748b;
+  box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.2);
 }
 .hero-title {
   margin: 14px 0 8px;
