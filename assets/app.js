@@ -11,7 +11,7 @@
   const CFG_KEY = 'pickle-office-cfg-v1';
 
   const SECTIONS = [
-    { key: 'store', label: '매장 운영', icon: '🏬', badge: 'b-store', sub: '당근 · 리뷰 · 인센티브' },
+    { key: 'store', label: '매장 운영', icon: '🏬', badge: 'b-store', sub: '' },
     { key: 'life', label: '일정 · 생활', icon: '📅', badge: 'b-life', sub: '예약 · 진료 · 알림' },
     { key: 'break', label: '기타 · 휴식', icon: '☕', badge: 'b-break', sub: '메모 · 기타' }
   ];
