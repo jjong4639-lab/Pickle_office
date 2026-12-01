@@ -827,7 +827,7 @@
     ctx.fillStyle = '#64748b';
     ctx.fillText('☕ 휴식', 18, 86);
     ctx.fillText('📋 현황판', 118, 86);
-    ctx.fillText('🥃 라운지', 220, 86);
+    ctx.fillText('✈️ 휴가·여행', 220, 86);
     ctx.fillText('🏬 매장 데스크', 18, 178);
     ctx.fillText('📅 일정·생활', 166, 178);
   }
@@ -841,17 +841,33 @@
     // 그림자
     rect(x - 6, y + 6, 12, 3, 'rgba(0,0,0,0.12)');
 
-    if (m.shape === 'ㅈ') {
-      // 짙은 핑크 ㅈ
-      const col = m.color || '#ff8fb1';
-      rect(x - 6, y - 10 + bob, 12, 3, col);
-      rect(x - 1, y - 7 + bob, 3, 4, col);
-      rect(x - 4, y - 3 + bob, 3, 3, col);
-      rect(x - 6, y + 0 + bob, 3, 3, col);
-      rect(x + 2, y - 3 + bob, 3, 3, col);
-      rect(x + 4, y + 0 + bob, 3, 3, col);
-      rect(x - 4, y - 7 + bob, 2, 2, '#1e293b');
-      rect(x + 2, y - 7 + bob, 2, 2, '#1e293b');
+    if (m.shape === 'ㅈ' || m.name === '짙은') {
+      // 짙은 (갈색 단발 오리 인형 + 와이셔츠 + 넥타이)
+      // 머리카락 (단발 & 앞머리)
+      rect(x - 6, y - 14 + bob, 12, 4, '#452815');
+      rect(x - 7, y - 12 + bob, 2, 9, '#452815');
+      rect(x + 5, y - 12 + bob, 2, 9, '#452815');
+      // 얼굴 (크림색)
+      rect(x - 5, y - 11 + bob, 10, 8, '#fef3c7');
+      // 앞머리 포인트
+      rect(x - 4, y - 11 + bob, 2, 2, '#452815');
+      rect(x + 1, y - 11 + bob, 2, 2, '#452815');
+      // 볼터치
+      rect(x - 5, y - 6 + bob, 2, 2, '#fda4af');
+      rect(x + 3, y - 6 + bob, 2, 2, '#fda4af');
+      // 눈
+      rect(x - 3, y - 8 + bob, 2, 2, '#111827');
+      rect(x + 1, y - 8 + bob, 2, 2, '#111827');
+      // 오리 부리
+      rect(x - 2, y - 6 + bob, 4, 2, '#f97316');
+      // 흰 와이셔츠 + 파란 사원증 끈 + 검은 넥타이
+      rect(x - 5, y - 3 + bob, 10, 7, '#ffffff');
+      rect(x - 3, y - 3 + bob, 1, 4, '#3b82f6');
+      rect(x + 2, y - 3 + bob, 1, 4, '#3b82f6');
+      rect(x - 1, y - 3 + bob, 2, 5, '#1e293b');
+      // 크림색 팔
+      rect(x - 7, y - 2 + bob, 2, 4, '#fef3c7');
+      rect(x + 5, y - 2 + bob, 2, 4, '#fef3c7');
     } else if (m.shape === 'ㄷ') {
       // 단무지 노란 ㄷ
       rect(x - 6, y - 10 + bob, 12, 3, '#facc15');
