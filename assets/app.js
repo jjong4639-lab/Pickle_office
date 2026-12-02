@@ -36,11 +36,11 @@
 
   const DEFAULT_MEMBERS = [
     { id: 'owner', name: '정화', role: 'owner', color: '#7fb3ff', shape: 'mgr', zone: 'board', statusText: '오피스 확인 중' },
-    { id: 'jiteun', name: '짙은', role: 'ai', color: '#ff8fb1', shape: 'ㅈ', zone: 'board', statusText: '열심히 챙기는 중' }
+    { id: 'jiteun', name: '짙은이', role: 'ai', color: '#ff8fb1', shape: 'ㅈ', zone: 'board', statusText: '열심히 챙기는 중' }
   ];
 
   const DEMO_TASKS = [
-    { id: 'd1', title: '매일 아침 8시 사직동 날씨 알림', zone: 'life', status: 'active', due: '매일 08:00', note: '정상 운영 중', assignee: '짙은' }
+    { id: 'd1', title: '매일 아침 8시 사직동 날씨 알림', zone: 'life', status: 'active', due: '매일 08:00', note: '정상 운영 중', assignee: '짙은이' }
   ];
 
   const state = {
@@ -484,7 +484,7 @@
     const tRow = $('targetRow');
     tRow.textContent = '';
     const targets = memberList().filter((m) => m.role !== 'owner').map((m) => m.name);
-    if (!targets.length) targets.push('짙은');
+    if (!targets.length) targets.push('짙은이');
     targets.push('전체');
     if (!state.reqTarget || targets.indexOf(state.reqTarget) === -1) {
       state.reqTarget = targets[0];
@@ -514,7 +514,7 @@
       const top = document.createElement('div');
       top.className = 'req-top';
       const who = document.createElement('span');
-      who.textContent = (r.sender || '정화') + ' → @' + (r.target || '짙은');
+      who.textContent = (r.sender || '정화') + ' → @' + (r.target || '짙은이');
       const right = document.createElement('span');
       const stLabel = r.status === 'done' ? '완료' : (r.status === 'in_progress' ? '진행 중' : '대기');
       right.textContent = stLabel + (r.createdAt ? ' · ' + shortTime(r.createdAt) : '');
@@ -709,7 +709,7 @@
   function inviteNote() {
     const link = syncLink();
     if (!link) return '동기화를 먼저 연결하면 초대 문구가 만들어집니다.';
-    return '짙은 피클 오피스에 초대해요!\n' + link + '\n이 링크를 열면 같은 오피스에 합류합니다.';
+    return '짙은이 피클 오피스에 초대해요!\n' + link + '\n이 링크를 열면 같은 오피스에 합류합니다.';
   }
 
   async function copyInvite() {
@@ -748,7 +748,7 @@
       const k = mid(m);
       keep[k] = true;
       const z = ZONES[m.zone] || ZONES.board;
-      const isDeskDuck = m.shape === 'ㅈ' || m.name === '짙은';
+      const isDeskDuck = m.shape === 'ㅈ' || m.name === '짙은' || m.name === '짙은이';
       if (!actors[k]) {
         actors[k] = {
           id: k,
@@ -847,7 +847,7 @@
     const y = Math.round(a.y);
     const bob = Math.floor(a.step) % 12 < 6 ? 0 : -1;
     const m = a.member;
-    const isDeskDuck = m.shape === 'ㅈ' || m.name === '짙은';
+    const isDeskDuck = m.shape === 'ㅈ' || m.name === '짙은' || m.name === '짙은이';
 
     // 그림자
     if (isDeskDuck) {
@@ -919,7 +919,7 @@
   function drawBubbles() {
     bubbles.forEach((b) => {
       const m = b.actor.member;
-      const isDeskDuck = m && (m.shape === 'ㅈ' || m.name === '짙은');
+      const isDeskDuck = m && (m.shape === 'ㅈ' || m.name === '짙은' || m.name === '짙은이');
       const x = Math.round(b.actor.x);
       const y = Math.round(b.actor.y) - (isDeskDuck ? 41 : 28);
       ctx.font = '10px sans-serif';
@@ -934,7 +934,7 @@
   function tick() {
     Object.values(actors).forEach((a) => {
       const m = a.member;
-      if (m && (m.shape === 'ㅈ' || m.name === '짙은')) {
+      if (m && (m.shape === 'ㅈ' || m.name === '짙은' || m.name === '짙은이')) {
         a.x = 64;
         a.y = 128;
         a.step += 0.25;
